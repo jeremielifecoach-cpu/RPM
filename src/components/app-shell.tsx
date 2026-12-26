@@ -13,6 +13,7 @@ export function AppShell({ children }: AppShellProps) {
 
   const navigation = [
     { name: "Vision CEO", href: "/vision", icon: "🎯" },
+    { name: "Mandala 2027", href: "/mandala", icon: "🌟" },
     { name: "Tableau de Bord", href: "/", icon: "⚡" },
     { name: "Capturer (Inbox)", href: "/capture", icon: "📥" },
     { name: "Planifier (RPM)", href: "/planifier", icon: "🗓️" },
