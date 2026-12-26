@@ -105,6 +105,14 @@ export const quarterlyMilestones = pgTable("quarterly_milestones", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// --- Mandala 2027 : cases reliées aux blocs RPM ---
+export const mandalaCells = pgTable("mandala_cells", {
+  key: text("key").primaryKey(),
+  text: text("text").notNull().default(""),
+  blockId: text("block_id").references(() => rpmBlocks.id, { onDelete: "set null" }),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 export type Area = typeof areas.$inferSelect;
 export type Role = typeof roles.$inferSelect;
 export type RpmBlock = typeof rpmBlocks.$inferSelect;
