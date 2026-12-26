@@ -25,3 +25,17 @@ export async function PUT(req:Request){
  return NextResponse.json({key,text,blockId});
  }catch(e){console.error("mandala PUT",e);return NextResponse.json({error:"Sauvegarde Mandala impossible"},{status:500})}
 }
+
+export async function POST(req:Request){
+ try{
+ const body=await req.json();const key=String(body.key||"");const text=String(body.text||"").trim();const result=String(body.result||"").trim();const purpose=String(body.purpose||"").trim();
+ if(!/^[0-8]-[0-8]$/.test(key)||!result||result.length>500||text.length>500)return NextResponse.json({error:"Données invalides"},{status:400});
+ const blockId=crypto.randomUUID();
+ await db.transaction(async tx=>{
+ await tx.insert(rpmBlocks).values({id:blockId,result,purpose,weekStart:"current",status:"active"});
+ const content=JSON.stringify({text:text||result,blockId});
+ await tx.insert(visionTable).values({id:prefix+key,content}).onConflictDoUpdate({target:visionTable.id,set:{content}});
+ });
+ return NextResponse.json({success:true,blockId});
+ }catch(e){console.error("mandala POST",e);return NextResponse.json({error:"Impossible de créer et lier l'objectif"},{status:500})}
+}
